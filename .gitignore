@@ -1,0 +1,21 @@
+# Ignore temporary and cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore temporary or unnecessary files
+temp.*
+trush
+
+bpg/
+# Allow only the photos folder
+!photos/
+
+# Ignore virtual environments
+venv/
+env/
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db

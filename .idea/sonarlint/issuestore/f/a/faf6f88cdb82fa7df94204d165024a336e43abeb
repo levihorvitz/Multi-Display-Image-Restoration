@@ -1,0 +1,20 @@
+
+python:S117"ZRename this parameter "compression_QP" to match the regular expression ^[_a-z][a-z0-9_]*$.(Éæıˆ8¿‹¯Àì1J$bf2460a7-42e7-4710-88af-1f692665ea16
+python:S6711D"DUse a "numpy.random.Generator" here instead of this legacy function.(±À–Áÿÿÿÿÿ8À‹¯Àì1J$6ad4caab-f104-4c58-857e-f1573602a7c8
+wpython:S1172N"2Remove the unused function parameter "lambda_val".(ïÅÇƒ8Á‹¯Àì1J$bd8c5431-7031-4b02-972a-d201d7a8f7f2
+xpython:S1172N"3Remove the unused function parameter "transp_flag".(ïÅÇƒ8Á‹¯Àì1J$a885c794-9c79-40c8-bb8b-81d14511e305
+™python:S117V"VRename this local variable "K_rot" to match the regular expression ^[_a-z][a-z0-9_]*$.(Í¶Ö[8Á‹¯Àì1J$d9265797-3973-4870-8ab1-0db5939524bf
+•python:S117N"QRename this parameter "K_set" to match the regular expression ^[_a-z][a-z0-9_]*$.(ïÅÇƒ8Á‹¯Àì1J$446d8176-c8c8-471d-9712-7e00728a4b4b
+™python:S117N"URename this parameter "K_weights" to match the regular expression ^[_a-z][a-z0-9_]*$.(ïÅÇƒ8Á‹¯Àì1J$46f0f0a4-3b7b-45bc-8e41-080328354692
+˜python:S1542N"SRename function "H_calculation" to match the regular expression ^[a-z_][a-z0-9_]*$.(ïÅÇƒ8Â‹¯Àì1J$6f034d03-71e1-4834-922f-57c190410535
+python:S117˜"YRename this local variable "I1_tilde" to match the regular expression ^[_a-z][a-z0-9_]*$.(Á¬ĞÕ8Â‹¯Àì1J$1b0aaeca-12c5-41bf-a527-a170d06b3815
+špython:S117g"QRename this parameter "K_set" to match the regular expression ^[_a-z][a-z0-9_]*$.(ÂÅ†øúÿÿÿÿ8Â‹¯Àì1J$9f69f528-bbb2-4568-9d2a-734edeaf7e1a
+python:S117g"URename this parameter "K_weights" to match the regular expression ^[_a-z][a-z0-9_]*$.(ÂÅ†øúÿÿÿÿ8Â‹¯Àì1J$5b5079b2-ca27-4ed2-96f9-da7fdea86721
+¥python:S117"`Rename this local variable "cleanI255_tilde" to match the regular expression ^[_a-z][a-z0-9_]*$.(ú„Øƒ8Â‹¯Àì1J$ac992016-2faf-439b-bff2-ae661919a861
+¡python:S117œ"\Rename this local variable "cleanI_flat" to match the regular expression ^[_a-z][a-z0-9_]*$.(ƒ¼ñî8Â‹¯Àì1J$9740c5fe-0276-43ff-b1c5-267603461c3b
+¢python:S117"]Rename this local variable "cleanI_tilde" to match the regular expression ^[_a-z][a-z0-9_]*$.(òß¢Ê8åø¼Àì1J$db472018-f1e6-4fdd-b395-d409c1c2b72f
+…python:S1481Œ":Replace the unused loop index "iteration_number" with "_".(›ëşóşÿÿÿÿ8Ã‹¯Àì1J$2c7cd830-c218-40ef-bdbb-8ed807cea069
+dpython:S125"Remove this commented out code.(òß¢Ê8çø¼Àì1J$7cd5206e-b280-429f-a5e9-cec7d6cc8617
+zpython:S1656”"/Remove or correct this useless self-assignment.(Âç×úÿÿÿÿ8Ä‹¯Àì1J$4504a303-d053-4d30-93d2-2f2a930502a3
+dpython:S125—"Remove this commented out code.(Á‘ñ8Ä‹¯Àì1J$c57460f6-7165-401d-b5bb-1665a1841e8f
+ãpython:S1515œ"œAdd a parameter to the parent lambda function and use variable "counts" as its default value; The value of "counts" might change at the next loop iteration.(ƒ¼ñî8Å‹¯Àì1J$4272f1c5-e40b-44ff-b5bf-5643cc3c96fd

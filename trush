@@ -1,0 +1,355 @@
+from skimage.util import view_as_windows, view_as_blocks
+
+def patch_to_img(patches, img_shape, patch_size):
+    # Placeholder function to reconstruct image from patches
+    # This is a simplified approach; actual implementation may need adjustments
+    img = np.zeros(img_shape)
+    # Logic to reconstruct the image from patches goes here
+    # Consider using view_as_windows or custom aggregation logic
+    return img
+
+# Example usage of patch_to_img
+# patches: numpy array containing image patches
+# img_shape: tuple, the shape of the original image
+# patch_size: the size of the square patches
+# reconstructed_img = patch_to_img
+
+???
+
+from scipy.io import loadmat
+
+# Example of loading a .mat file
+data = loadmat('garden_table_300x300.png_workspace.mat')
+
+???
+
+import numpy as np
+
+# Assuming MSE values are stored in variables like regular_deteriorated_mse_values
+# Here's how you'd calculate PSNR from MSE in Python
+
+def mse_to_psnr(mse_values):
+    return 10 * np.log10(1.0 / mse_values)
+
+???
+
+import matplotlib.pyplot as plt
+
+def plot_psnr_vs_bpp(*args):
+    """
+    Each argument in args is expected to be a tuple of (bpp_values, psnr_values, label, marker)
+    Example: plot_psnr_vs_bpp((bpp1, psnr1, 'Label1', '-ok'), (bpp2, psnr2, 'Label2', '-+g'))
+    """
+    plt.figure()
+    for bpp_values, psnr_values, label, marker in args:
+        plt.plot(bpp_values, psnr_values, marker, label=label)
+    plt.xlabel('Bit Rate (bpp)')
+    plt.ylabel('PSNR (dB)')
+    plt.legend()
+    plt.show()
+
+
+???
+
+import numpy as np
+
+def PatchDCTGG(Z, patchSize, noiseSD, imsize, W, invW, excludeList=None):
+    """
+    A simple thresholding denoiser - approx. corresponds to a sparse prior over the marginals.
+
+    Parameters:
+    - Z: the noisy patches (in columns).
+    - patchSize: size of the patches.
+    - noiseSD: noise standard deviation.
+    - imsize: size of the original image (not used in this function, but might be useful for extension).
+    - W: transformation matrix (e.g., DCT matrix).
+    - invW: inverse transformation matrix (inverse DCT).
+    - excludeList: indices of patches to be excluded from processing.
+
+    Returns:
+    - cleanZ: denoised patches.
+    """
+    if excludeList is None:
+        excludeList = []
+
+    meanZ = np.mean(Z, axis=0)
+    Z = Z - meanZ  # Subtract mean to centralize data
+
+    if excludeList:
+        WZ = np.dot(W, Z[:, excludeList])
+    else:
+        WZ = np.dot(W, Z)
+
+    # Thresholding
+    t = noiseSD * 3
+    WZ[np.abs(WZ) < t] = 0
+
+    cleanZ = np.copy(Z)
+    if excludeList:
+        cleanZ[:, excludeList] = np.dot(invW, WZ)
+    else:
+        cleanZ = np.dot(invW, WZ)
+
+    # Add mean back to the data
+    cleanZ = cleanZ + meanZ
+
+    return cleanZ
+
+???
+
+
+
+??
+
+import numpy as np
+
+def loggausspdf2(X, sigma):
+    """
+    Log PDF of Gaussian with zero mean.
+
+    Parameters:
+    - X: Data matrix (d x n) where d is the dimensionality and n is the number of data points.
+    - sigma: Covariance matrix (d x d).
+
+    Returns:
+    - y: Log probability density of each column in X under the Gaussian model.
+    """
+    d = X.shape[0]
+
+    # Cholesky decomposition to ensure sigma is Symmetric Positive Definite (SPD)
+    try:
+        R = np.linalg.cholesky(sigma)
+    except np.linalg.LinAlgError:
+        raise ValueError("ERROR: sigma is not SPD.")
+
+    # Quadratic term (Mahalanobis distance)
+    q = np.sum(np.linalg.solve(R.T, X)**2, axis=0)
+
+    # Normalization constant
+    c = d * np.log(2 * np.pi) + 2 * np.sum(np.log(np.diag(R)))
+
+    y = -(c + q) / 2
+
+    return y
+
+???
+
+import numpy as np
+
+def image_psnr(original, processed, maxval):
+    """
+    Calculate the PSNR between an original and a processed image.
+
+    Parameters:
+    - original: 2D numpy array representing the original image.
+    - processed: 2D numpy array representing the processed image.
+    - maxval: The maximum possible pixel value of the image.
+
+    Returns:
+    - psnr: The PSNR value.
+    """
+    margin_to_ignore = 35  # Can adjust to 15 or other values based on requirement
+
+    # Crop the images to ignore margins
+    original = original[margin_to_ignore:-margin_to_ignore, margin_to_ignore:-margin_to_ignore]
+    processed = processed[margin_to_ignore:-margin_to_ignore, margin_to_ignore:-margin_to_ignore]
+
+    # Calculate MSE
+    mse = np.mean((processed.astype(np.float64) - original.astype(np.float64)) ** 2)
+
+    # Calculate PSNR
+    psnr = 10 * np.log10((maxval ** 2) / mse)
+
+    return psnr
+
+???
+
+def image_mse(original, processed):
+    """
+    Calculate the MSE between an original and a processed image.
+
+    Parameters:
+    - original: 2D numpy array representing the original image.
+    - processed: 2D numpy array representing the processed image.
+
+    Returns:
+    - mse: The MSE value.
+    """
+    margin_to_ignore = 35  # Can adjust to 15 or other values based on requirement
+
+    # Crop the images to ignore margins
+    original = original[margin_to_ignore:-margin_to_ignore, margin_to_ignore:-margin_to_ignore]
+    processed = processed[margin_to_ignore:-margin_to_ignore, margin_to_ignore:-margin_to_ignore]
+
+    # Calculate MSE
+    mse = np.mean((processed.astype(np.float64) - original.astype(np.float64)) ** 2)
+
+    return mse
+
+???
+
+
+
+???
+
+
+
+???
+
+import numpy as np
+from PIL import Image
+import matplotlib.pyplot as plt
+from scipy.ndimage import gaussian_filter
+
+def simulate_compression(image, compression_factor):
+    """
+    Placeholder for the compression-decompression simulation.
+    Replace this with the actual logic or function calls.
+    """
+    return image
+
+def calculate_psnr(original, processed, max_pixel=1.0):
+    mse = np.mean((original - processed) ** 2)
+    if mse == 0:
+        return 100
+    return 20 * np.log10(max_pixel / np.sqrt(mse))
+
+def apply_blur(image, sigma):
+    """
+    Apply Gaussian blur to simulate different display effects.
+    """
+    return gaussian_filter(image, sigma=sigma)
+
+def main():
+    image_filenames_list = ['path/to/image.jpg']
+    compression_factor_grid = np.arange(1, 45, 5)  # Example: range of compression factors
+    K_sigmas = [0.6, 0.8, 1]
+    K_weights = [0.6, 0.3, 0.1]
+
+    # Preparing to collect results for plotting
+    average_psnr_results = []
+
+    for image_filename in image_filenames_list:
+        I = np.array(Image.open(image_filename).convert('L')) / 255.0
+        psnr_results_for_image = []
+
+        for compression_factor in compression_factor_grid:
+            compressed_image = simulate_compression(I, compression_factor)
+
+            psnr_values = []
+            for sigma, weight in zip(K_sigmas, K_weights):
+                blurred_image = apply_blur(compressed_image, sigma)
+                psnr = calculate_psnr(I, blurred_image)
+                psnr_values.append(psnr * weight)
+
+            average_psnr = sum(psnr_values)
+            psnr_results_for_image.append(average_psnr)
+
+        average_psnr_results.append(psnr_results_for_image)
+
+    # Plotting
+    for psnr_results in average_psnr_results:
+        plt.plot(compression_factor_grid, psnr_results, '-o', label=f'PSNR vs Compression Factor')
+
+    plt.xlabel('Compression Factor')
+    plt.ylabel('Average PSNR (dB)')
+    plt.title('Average PSNR vs Compression Factor')
+    plt.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    main()
+
+???
+
+
+
+
+???
+
+
+
+???
+
+
+???
+
+
+
+???
+
+def loggausspdf2(Y, Sigma):
+    """
+    Calculate log Gaussian PDF of Y given covariance matrix Sigma.
+    Y should be centered before calling this function.
+    """
+    n = Y.shape[0]
+    Sigma_det = np.linalg.det(Sigma)
+    Sigma_inv = np.linalg.inv(Sigma)
+    const = -0.5 * n * np.log(2 * np.pi) - 0.5 * np.log(Sigma_det)
+    Y_centered = Y - np.mean(Y, axis=0, keepdims=True)
+    pdf = const - 0.5 * np.sum(Y_centered * (Sigma_inv @ Y_centered), axis=0)
+    return pdf
+
+def aprxMAPGMM(Y, patchSize, noiseSD, imsize, GS, excludeList=None, SigmaNoise=None):
+    """
+    Approximate GMM MAP estimation - a single iteration of the "hard version" EM MAP procedure.
+    """
+    if excludeList is None:
+        excludeList = []
+
+    if SigmaNoise is None:
+        SigmaNoise = noiseSD**2 * np.eye(patchSize**2)
+
+    if excludeList:
+        T = Y.copy()
+        Y = Y[:, excludeList]
+
+    # Remove DC component
+    meanY = np.mean(Y, axis=0)
+    Y -= meanY
+
+    # Calculate assignment probabilities for each mixture component for all patches
+    PYZ = np.zeros((GS['nmodels'], Y.shape[1]))
+    for i in range(GS['nmodels']):
+        cov_adjusted = GS['covs'][:, :, i] + SigmaNoise
+        PYZ[i, :] = np.log(GS['mixweights'][i]) + loggausspdf2(Y, cov_adjusted)
+
+    # Find the most likely component for each patch
+    ks = np.argmax(PYZ, axis=0)
+
+    # Perform Wiener filtering
+    Xhat = np.zeros(Y.shape)
+    for i in range(GS['nmodels']):
+        inds = np.where(ks == i)[0]
+        if inds.size > 0:
+            Xhat[:, inds] = np.linalg.solve(GS['covs'][:, :, i] + SigmaNoise,
+                                            GS['covs'][:, :, i] @ Y[:, inds] + SigmaNoise @ GS['means'][:, i][:, np.newaxis])
+
+    # Handle exclusion list (inpainting only)
+    if excludeList:
+        T[:, excludeList] = Xhat + meanY
+        Xhat = T
+    else:
+        Xhat += meanY
+
+    return Xhat
+
+
+
+***
+
+def hevc_bpg_image_compression_decompression(image_y, compression_factor, compressed_file):
+    """
+    Placeholder for the actual compression-decompression function. This function should
+    implement or call the external BPG compression and decompression tools.
+    """
+    # Example of saving image using PIL
+    Image.fromarray(image_y).save('temp_input.png')
+    # Example of calling external compression tool (bpgenc and bpgdec)
+    subprocess.call(['bpgenc', 'temp_input.png', '-o', compressed_file, '-q', str(compression_factor)])
+    subprocess.call(['bpgdec', compressed_file, '-o', 'temp_output.png'])
+    # Decompressed image is read back into the function
+    decompressed_image = np.array(Image.open('temp_output.png'))
+    return decompressed_image
+    #return image_y  # Placeholder return

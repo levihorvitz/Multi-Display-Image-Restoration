@@ -1,0 +1,28 @@
+
+€python:S1192Á	"gDefine a constant instead of duplicating this literal "ignoring size because footprint is set" 3 times.(µşÌı
+ypython:S1192ø"[Define a constant instead of duplicating this literal 'Complex type not supported' 6 times.(÷•™¾üÿÿÿÿ
+opython:S1192ô"VDefine a constant instead of duplicating this literal 'incorrect filter size' 3 times.(º¬÷¼
+hpython:S1192ù"ODefine a constant instead of duplicating this literal 'invalid origin' 7 times.(öù’
+Cpython:S5806s"+Rename this variable; it shadows a builtin.(´Š¢ä
+opython:S117Ò"XRename this local variable "Q_deriv" to match the regular expression ^[_a-z][a-z0-9_]*$.(ßûÅ'
+Dpython:S5806ô"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806¼"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806ö"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806¡"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806ü"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806ª"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806â"+Rename this variable; it shadows a builtin.(´Š¢ä
+mpython:S3776ï"TRefactor this function to reduce its Cognitive Complexity from 20 to the 15 allowed.(„ËşÍ
+Dpython:S5806ñ"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806ñ"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806¸"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806ö"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806¯	"+Rename this variable; it shadows a builtin.(´Š¢ä
+mpython:S3776¾	"TRefactor this function to reduce its Cognitive Complexity from 63 to the 15 allowed.(×¬£æ
+Dpython:S5806Ù	"+Rename this variable; it shadows a builtin.(´Š¢ä
+rpython:S3776ı
+"TRefactor this function to reduce its Cognitive Complexity from 47 to the 15 allowed.(ûİäæúÿÿÿÿ
+Dpython:S5806ƒ"+Rename this variable; it shadows a builtin.(´Š¢ä
+Xpython:S1244·":Do not perform equality checks with floating point values.(Øˆë¸ıÿÿÿÿ
+Dpython:S5806«"+Rename this variable; it shadows a builtin.(´Š¢ä
+Dpython:S5806¥"+Rename this variable; it shadows a builtin.(´Š¢ä
